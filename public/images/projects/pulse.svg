@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#160b10"/>
+      <stop offset="1" stop-color="#2c1220"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="0.5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <path d="M60 400 L300 400 L360 250 L440 520 L520 330 L580 430 L1140 430 L1140 750 L60 750Z" fill="url(#pulse)" opacity="0.12"/>
+  <polyline points="60,400 300,400 360,250 440,520 520,330 580,430 1140,430" fill="none" stroke="url(#pulse)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(880 170)">
+    <rect x="-110" y="-70" width="220" height="140" rx="28" fill="#1d0f16" stroke="#fb7185" stroke-width="2"/>
+    <circle cx="-40" cy="0" r="18" fill="#fb7185"/>
+    <circle cx="0" cy="0" r="18" fill="#fb923c"/>
+    <circle cx="40" cy="0" r="18" fill="#fbbf24"/>
+  </g>
+  <text x="60" y="130" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#fff1f2">Pulse</text>
+</svg>

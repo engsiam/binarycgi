@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08111d"/>
+      <stop offset="1" stop-color="#12283e"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="950" cy="160" r="70" fill="url(#sky)" opacity="0.85"/>
+  <g fill="#0d2033">
+    <path d="M0 750 L180 430 L340 620 L520 320 L720 560 L900 380 L1080 590 L1200 470 L1200 750Z"/>
+  </g>
+  <g fill="none" stroke="url(#sky)" stroke-width="2" opacity="0.55">
+    <path d="M0 700 L180 400 L340 585 L520 290 L720 525 L900 350 L1080 555 L1200 435"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.12">
+    <line x1="150" y1="640" x2="420" y2="640"/><line x1="480" y1="640" x2="500" y2="640"/>
+    <line x1="560" y1="680" x2="900" y2="680"/><line x1="960" y1="680" x2="1000" y2="680"/>
+  </g>
+  <text x="60" y="110" font-family="Georgia, serif" font-size="64" fill="#e2e8f0">Atlas</text>
+  <text x="60" y="150" font-family="monospace" font-size="18" fill="#38bdf8" letter-spacing="6">VOYAGES · EST. 1962</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f14"/>
+      <stop offset="1" stop-color="#101d2e"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g transform="translate(80 90)">
+    <rect width="500" height="570" rx="24" fill="#0f1826" stroke="#1e2c40" stroke-width="1.5"/>
+    <text x="36" y="70" font-family="monospace" font-size="16" fill="#64748b">PORTFOLIO VALUE</text>
+    <text x="36" y="120" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#f1f5f9">$248,930</text>
+    <text x="36" y="152" font-family="monospace" font-size="18" fill="#34d399">▲ +12.4%</text>
+    <g fill="url(#bar)">
+      <rect x="36" y="420" width="42" height="100" rx="6"/>
+      <rect x="96" y="370" width="42" height="150" rx="6"/>
+      <rect x="156" y="400" width="42" height="120" rx="6"/>
+      <rect x="216" y="320" width="42" height="200" rx="6"/>
+      <rect x="276" y="280" width="42" height="240" rx="6"/>
+      <rect x="336" y="340" width="42" height="180" rx="6"/>
+      <rect x="396" y="230" width="42" height="290" rx="6"/>
+    </g>
+  </g>
+  <g transform="translate(640 90)">
+    <rect width="480" height="260" rx="24" fill="#0f1826" stroke="#1e2c40" stroke-width="1.5"/>
+    <polyline points="40,190 110,150 180,165 250,105 320,125 390,70 440,85" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="440" cy="85" r="8" fill="#22d3ee"/>
+    <circle cx="440" cy="85" r="14" fill="none" stroke="#22d3ee" opacity="0.4"/>
+  </g>
+  <g transform="translate(640 400)">
+    <rect width="480" height="260" rx="24" fill="#0f1826" stroke="#1e2c40" stroke-width="1.5"/>
+    <text x="36" y="60" font-family="monospace" font-size="15" fill="#64748b">NOVA · REALTIME</text>
+    <text x="36" y="130" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="#34d399">$1,204.60</text>
+  </g>
+</svg>

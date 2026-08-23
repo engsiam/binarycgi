@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/server/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Service {
+  id          Int    @id @default(autoincrement())
+  slug        String @unique
+  title       String
+  tagline     String
+  description String
+  icon        String
+  features    String
+  order       Int    @default(0)
+}
+
+model Project {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique
+  title       String
+  category    String
+  summary     String
+  description String
+  image       String
+  gradient    String
+  tags        String
+  year        Int
+  client      String
+  featured    Boolean @default(false)
+}
+
+model Testimonial {
+  id       Int    @id @default(autoincrement())
+  quote    String
+  author   String
+  role     String
+  company  String
+  initials String
+}
+
+model Plan {
+  id          Int     @id @default(autoincrement())
+  name        String
+  priceLabel  String
+  period      String
+  tagline     String
+  features    String
+  highlighted Boolean @default(false)
+  order       Int     @default(0)
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  budget    String?
+  message   String
+  createdAt DateTime @default(now())
+}
