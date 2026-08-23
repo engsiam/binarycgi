@@ -4,13 +4,13 @@
 [![TanStack Start](https://img.shields.io/badge/TanStack_Start-latest-FF4159)](https://tanstack.com/start)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Prisma](https://img.shields.io/badge/Prisma-ORM_7-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-animated-EF008B?logo=framer&logoColor=white)](https://motion.dev)
 [![Zustand](https://img.shields.io/badge/Zustand-state-F97316)](https://zustand.docs.pmnd.rs)
+[![Vercel](https://img.shields.io/badge/Vercel-ready-000000?logo=vercel&logoColor=white)](https://vercel.com)
 
 A production-ready, full-stack digital agency starter template. Dark-first design,
-scroll-driven animations, type-safe server functions and a Prisma-backed content
-layer — everything you need to launch a client site or product marketing page fast.
+scroll-driven animations and a **fully static data layer** — deploys anywhere
+(Vercel, Netlify, Cloudflare, any Node host) with zero database setup.
 
 ---
 
@@ -18,66 +18,51 @@ layer — everything you need to launch a client site or product marketing page 
 
 - **Full-stack type safety** — end-to-end typed routes, loaders and server functions via TanStack Start + Router
 - **SSR + streaming** — server-rendered pages with SEO-ready meta tags per route
-- **Prisma ORM 7** — SQLite by default (driver adapter pattern), one-line switch to Postgres/MySQL
+- **Static data layer** — all content lives in typed TypeScript constants under `src/data/`, no runtime database required
 - **Tailwind CSS v4** — CSS-first `@theme` design tokens, custom utilities (`bg-grid`, `container-site`, `mask-fade-x`)
 - **Motion system** — scroll reveals, staggered grids, animated counters, infinite marquee, scroll-progress bar, mobile menu transitions
-- **Zustand state management** — zero `useState`; dedicated UI store and form state machine with validation
+- **Zustand state management** — zero `useState`; dedicated UI store and form state machine with Zod validation
 - **Reusable component library** — `Button`, `Card`, `Badge`, `Field`, `Section`, `SectionHeading`, dynamic icons
-- **Contact form → database** — Zod-validated submissions persisted through a server function
-- **Case study pages** — dynamic `/work/$slug` routes with prev/next navigation
+- **Contact form** — client + server validation through a server function (wire it to Resend / a DB in minutes)
+- **Case study pages** — dynamic `/work/$slug` routes with next-project navigation
 - **Self-hosted fonts** — Inter Variable + Space Grotesk Variable via Fontsource
 
 ## Tech Stack
 
-| Layer      | Technology                                        |
-| ---------- | ------------------------------------------------- |
-| Framework  | TanStack Start (Vite 8 + Nitro)                   |
-| UI         | React 19, Tailwind CSS v4, lucide-react           |
-| Animation  | Framer Motion                                     |
-| State      | Zustand                                           |
-| Database   | Prisma ORM 7 + SQLite (`better-sqlite3` adapter)  |
-| Validation | Zod 4                                             |
-| Language   | TypeScript (strict mode)                          |
+| Layer      | Technology                              |
+| ---------- | --------------------------------------- |
+| Framework  | TanStack Start (Vite 8 + Nitro)         |
+| UI         | React 19, Tailwind CSS v4, lucide-react |
+| Animation  | Framer Motion                           |
+| State      | Zustand                                 |
+| Data       | Typed static constants (`src/data/`)    |
+| Validation | Zod 4                                   |
+| Language   | TypeScript (strict mode)                |
 
 ## Quick Start
 
 **Prerequisites:** Node.js 20.19+ (22 recommended), npm 10+
 
 ```bash
-# 1. Install dependencies (also generates the Prisma client)
 npm install
-
-# 2. Create the database from the schema
-npm run db:push
-
-# 3. Load demo agency content (services, projects, testimonials, plans)
-npm run db:seed
-
-# 4. Start the dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). That's it — no database,
+no migrations, no environment variables.
 
 ## Scripts
 
-| Command             | Description                                    |
-| ------------------- | ---------------------------------------------- |
-| `npm run dev`       | Start the development server                   |
-| `npm run build`     | Production build + TypeScript check            |
-| `npm run preview`   | Preview the production build locally           |
-| `npm run start`     | Run the built Node server (`.output/server`)   |
-| `npm run db:push`   | Sync `schema.prisma` to the database           |
-| `npm run db:seed`   | Seed demo content                              |
-| `npm run db:studio` | Open Prisma Studio (data browser)              |
-| `npm run db:generate` | Regenerate the Prisma client                 |
+| Command           | Description                                  |
+| ----------------- | -------------------------------------------- |
+| `npm run dev`     | Start the development server                 |
+| `npm run build`   | Production build + TypeScript check          |
+| `npm run preview` | Preview the production build locally         |
+| `npm run start`   | Run the built Node server (`.output/server`) |
 
 ## Project Structure
 
 ```
-├── prisma/
-│   ├── schema.prisma        # Data models
-│   └── seed.ts              # Demo content seeder
 ├── public/
 │   └── images/projects/     # Case study artwork
 ├── src/
@@ -86,8 +71,13 @@ Open [http://localhost:3000](http://localhost:3000).
 │   │   ├── motion/          # Reveal, StaggerGroup, Counter, Marquee
 │   │   ├── sections/        # Hero, Services, Work, Process, Pricing…
 │   │   └── ui/              # Button, Card, Badge, Field, Icon…
+│   ├── data/
+│   │   ├── projects.ts      # Portfolio case studies
+│   │   ├── services.ts      # Service offerings
+│   │   ├── testimonials.ts  # Client quotes
+│   │   └── plans.ts         # Pricing plans
 │   ├── lib/
-│   │   ├── constants.ts     # All static / constant site data
+│   │   ├── constants.ts     # Site config, nav, footer, stats…
 │   │   ├── schemas.ts       # Shared Zod schemas
 │   │   ├── types.ts         # Domain models
 │   │   └── utils.ts         # cn() helper
@@ -97,39 +87,38 @@ Open [http://localhost:3000](http://localhost:3000).
 │   │   ├── work.$slug.tsx   # Case study detail
 │   │   └── contact.tsx      # Contact form
 │   ├── server/
-│   │   ├── db.ts            # Prisma client singleton
-│   │   ├── queries.ts       # Server functions (data access layer)
-│   │   └── generated/       # Generated Prisma client (gitignored-safe)
+│   │   └── queries.ts       # Server functions (data access layer)
 │   ├── stores/
 │   │   ├── ui-store.ts      # Navbar / menu / scroll state
 │   │   └── contact-store.ts # Contact form state machine
 │   └── styles/
 │       └── app.css          # Tailwind v4 theme tokens
-├── prisma.config.ts         # Prisma 7 CLI config
 └── vite.config.ts           # TanStack Start + Tailwind plugins
 ```
 
 ## Architecture
 
 ```
-┌─────────────┐    loader     ┌──────────────────┐    Prisma    ┌─────────┐
-│  Route SSR  │ ───────────▶  │  Server Functions │ ──────────▶  │ SQLite  │
-│  (React 19) │ ◀───────────  │  (queries.ts)     │ ◀──────────  │ dev.db  │
-└─────────────┘    JSON       └──────────────────┘              └─────────┘
-      │
-      │ hydration
-      ▼
-┌─────────────┐
-│   Zustand   │  client-only state (UI, forms)
-│   Stores    │
-└─────────────┘
+┌─────────────┴─────────────┐
+│   src/data/*.ts (static)  │   typed content constants
+└─────────────┬─────────────┘
+              ▼
+┌───────────────────────────┐    SSR     ┌──────────────┐
+│  Server Functions          │ ────────▶  │  Route Views │
+│  (src/server/queries.ts)   │ ◀────────  │  (React 19)  │
+└───────────────────────────┘   JSON     └──────────────┘
+                                              │ hydration
+                                              ▼
+                                     ┌──────────────────┐
+                                     │  Zustand stores  │
+                                     └──────────────────┘
 ```
 
-1. Route loaders call type-safe server functions on the server.
-2. Server functions query Prisma through a singleton client.
-3. Static/UI configuration lives in `src/lib/constants.ts`.
+1. All content is defined as typed arrays in `src/data/` — edit a file, refresh the page.
+2. Server functions wrap the data with sorting/lookup logic and keep the API surface ready for a real backend.
+3. Route loaders call these functions during SSR; pages stream fully rendered HTML.
 4. Client-side state is handled exclusively by Zustand — no `useState` anywhere.
-5. Form submissions validate with Zod on both client and server.
+5. The contact form validates with Zod on both client and server; submissions are logged by the handler.
 
 ## Customization Guide
 
@@ -137,6 +126,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Edit `src/lib/constants.ts` — agency name, email, nav links, footer columns,
 socials, process steps, stats and budget options all live there.
+
+### Portfolio & CMS-style content
+
+Edit the typed files in `src/data/`:
+
+| File                     | Powers                        |
+| ------------------------ | ----------------------------- |
+| `src/data/projects.ts`   | Work grid + `/work/$slug`     |
+| `src/data/services.ts`   | Services section cards        |
+| `src/data/testimonials.ts` | Testimonials section        |
+| `src/data/plans.ts`      | Pricing section               |
 
 ### Design tokens
 
@@ -149,37 +149,37 @@ under `@theme`. Change the accent:
 }
 ```
 
-### CMS content
+### Wire up a real backend later
 
-Services, projects, testimonials and pricing plans are database rows. Edit them
-via `npm run db:studio`, or change the defaults in `prisma/seed.ts` and re-run
-`npm run db:seed`.
+The server-function layer is your seam. To persist contact messages or serve
+content from a database:
 
-### Switch databases
+1. Install an ORM/email SDK (e.g. `prisma`, `drizzle-orm`, or `resend`)
+2. Replace the body of `submitContact` in `src/server/queries.ts`
+3. Point the read handlers at your database instead of `src/data/*`
 
-1. Change the provider in `prisma/schema.prisma` (e.g. `"postgresql"`)
-2. Update the URL in `.env` / `prisma.config.ts`
-3. Swap the driver adapter in `src/server/db.ts` (e.g. `@prisma/adapter-pg`)
-4. Run `npm run db:push && npm run db:seed`
-
-See the [Prisma driver adapters docs](https://www.prisma.io/docs/orm/overview/databases/database-drivers) for supported databases.
+The component/store contract stays identical.
 
 ## Deployment
 
-The app builds into a standard Nitro server output:
+### Vercel (recommended)
+
+```bash
+npm i -g vercel
+vercel deploy --prod
+```
+
+Or import the repo in the Vercel dashboard — framework preset and build
+command are auto-detected (build: `npm run build`, output: Nitro/Vercel).
+
+### Any Node host
 
 ```bash
 npm run build
 npm run start   # serves .output/server/index.mjs
 ```
 
-Deployable to any Node host (Fly.io, Railway, Render, VPS, Docker). Set your
-production `DATABASE_URL` in the host's environment variables. For serverless
-platforms, swap SQLite for a hosted database (Postgres + `@prisma/adapter-pg`,
-or Prisma Postgres/Accelerate).
-
-> Note: when switching to a network database, remove the local file-path logic
-> in `src/server/db.ts` and pass the connection string directly to the adapter.
+Works on Fly.io, Railway, Render, VPS, Docker. No environment variables required.
 
 ## Browser Support
 

@@ -121,7 +121,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ink-700 pt-6 text-xs text-zinc-600 sm:flex-row">
           <p>© {year} {SITE.name} Studio. All rights reserved.</p>
-          <p>Built with TanStack Start · Prisma · Framer Motion</p>
+          <p>Built with TanStack Start · Tailwind CSS · Framer Motion</p>
         </div>
       </Container>
     </footer>
